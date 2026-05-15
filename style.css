@@ -1,0 +1,254 @@
+/* --- Reset i Zmienne --- */
+:root {
+  --soft-orange: hsl(35, 77%, 62%);
+  --soft-red: hsl(5, 85%, 63%);
+  --off-white: hsl(36, 100%, 99%);
+  --grayish-blue: hsl(233, 8%, 79%);
+  --dark-grayish-blue: hsl(236, 13%, 42%);
+  --very-dark-blue: hsl(240, 100%, 5%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  background-color: var(--off-white);
+  color: var(--very-dark-blue);
+  padding: 1rem 1.25rem;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* --- Nawigacja --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 0 2rem;
+}
+
+.menu-open {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 10;
+}
+
+.menu-overlay.active { display: block; }
+
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 68%;
+  height: 100%;
+  background-color: var(--off-white);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  transition: right 0.3s ease-in-out;
+}
+
+.nav-links.active { right: 0; }
+
+.menu-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  margin-bottom: 5rem;
+  cursor: pointer;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--very-dark-blue);
+  font-size: 1.125rem;
+}
+
+/* --- Układ Główny (Mobile-first) --- */
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero-description p {
+  color: var(--dark-grayish-blue);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+.btn-read-more {
+  background-color: var(--soft-red);
+  color: var(--off-white);
+  border: none;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  letter-spacing: 0.3rem;
+  cursor: pointer;
+}
+
+.btn-read-more:hover { background-color: var(--very-dark-blue); }
+
+/* Sidebar New */
+.sidebar-new {
+  background-color: var(--very-dark-blue);
+  color: var(--off-white);
+  padding: 1.5rem;
+}
+
+.sidebar-new h2 {
+  color: var(--soft-orange);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.sidebar-new article {
+  padding: 1.5rem 0;
+}
+
+/* Linia oddzielająca między artykułami, ale nie po ostatnim */
+.sidebar-new article:not(:last-of-type) {
+  border-bottom: 1px solid var(--dark-grayish-blue);
+}
+
+.sidebar-new h3 a {
+  color: var(--off-white);
+  font-size: 1.25rem;
+}
+
+.sidebar-new h3 a:hover { color: var(--soft-orange); }
+
+.sidebar-new p {
+  color: var(--grayish-blue);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Sekcja Top Articles */
+.top-articles {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.article-card {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.article-card img {
+  width: 100px;
+  height: 125px;
+  object-fit: cover;
+}
+
+.article-card span {
+  color: var(--grayish-blue);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.article-card h4 a {
+  color: var(--very-dark-blue);
+  font-weight: 800;
+}
+
+.article-card h4 a:hover { color: var(--soft-red); }
+
+.article-card p {
+  color: var(--dark-grayish-blue);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Desktop (Media Queries) --- */
+@media (min-width: 64em) {
+  body { padding: 5rem 10rem; }
+
+  .menu-open, .menu-close { display: none; }
+
+  .nav-links {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    padding: 0;
+    display: block;
+  }
+
+  .nav-links ul {
+    flex-direction: row;
+    gap: 2.5rem;
+  }
+
+  .nav-links a {
+    color: var(--dark-grayish-blue);
+    font-size: 0.9375rem;
+  }
+
+  .nav-links a:hover { color: var(--soft-red); }
+
+  .container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .hero { grid-column: span 2; }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .hero h1 { font-size: 3.5rem; }
+
+  .sidebar-new { grid-column: span 1; }
+
+  .top-articles {
+    grid-column: span 3;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
